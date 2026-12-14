@@ -1,0 +1,19 @@
+{
+  "name": "@anomaliya/ui-kit",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@anomaliya/tokens": "workspace:*",
+    "expo-linear-gradient": "~13.0.2",
+    "tamagui": "~1.129.14"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  }
+}
