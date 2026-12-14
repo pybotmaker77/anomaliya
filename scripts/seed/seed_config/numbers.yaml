@@ -1,0 +1,25 @@
+# Числа витрины синтетики (§3.5.3). Заказчик корректирует здесь и перезапускает засев (ТЗ-SEED-07).
+# ВНИМАНИЕ D3: py-порт читает значения из pcore.NUM как дефолты; этот файл — источник правды для
+# ручной сверки и плана «правка цифр на показе» (следующая итерация генератора подхватит yaml напрямую).
+plans:
+  start: { name: Старт, price_month: 3900 }
+  growth: { name: Рост, price_month: 7900, highlight: true }
+  syndicate: { name: Синдикат, price_month: 14900 }
+options:
+  invest_radar: 1900
+  boosted_profile: 900
+  second_business: 1200
+  early_challenges: 1500
+projects:
+  raise_range: [300000, 5000000]        # CHECK БД шире: 100 тыс…50 млн (вердикт DDL-1)
+  min_ticket_range: [50000, 300000]
+  return_pct_range: [20, 45]            # расчётный показатель, с оговоркой SYN-05
+  term_months_range: [3, 24]
+loans:
+  amount_range: [50000, 500000]         # CHECK БД шире: 10 тыс…1 млн
+  rate_pct_range: [15, 25]              # средняя по витрине ≈21%
+  days_range: [15, 365]                 # преимущественно 30–180
+challenges:
+  prize_fund_range: [100000, 300000]    # витрина, не выплата
+ten_points_season_range: [500, 5000]
+certificates_paid_range: [2000, 6000]   # имитация

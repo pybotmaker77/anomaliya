@@ -1,0 +1,1410 @@
+{
+ "app_features": {
+  "cols": [
+   "id",
+   "key",
+   "title",
+   "benefit_text",
+   "lock_variant",
+   "target_screen",
+   "alt_target_screen",
+   "kyc_required",
+   "membership_only",
+   "screen_hint",
+   "active",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "active": "bool",
+   "alt_target_screen": "str",
+   "benefit_text": "str",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "key": "str",
+   "kyc_required": "bool",
+   "lock_variant": "str",
+   "membership_only": "bool",
+   "screen_hint": "str",
+   "target_screen": "str",
+   "title": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "app_settings": {
+  "cols": [
+   "id",
+   "single_row_guard",
+   "demo_premium_mode",
+   "show_demo_panel",
+   "auto_moderate_listings",
+   "bot_replies_enabled",
+   "season_starts_at",
+   "updated_by",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "auto_moderate_listings": "bool",
+   "bot_replies_enabled": "bool",
+   "created_at": "str_or_null",
+   "demo_premium_mode": "bool",
+   "id": "str",
+   "is_seed": "bool",
+   "season_starts_at": "str_or_null",
+   "show_demo_panel": "bool",
+   "single_row_guard": "bool",
+   "updated_at": "str_or_null",
+   "updated_by": "null"
+  }
+ },
+ "article_progress": {
+  "cols": [
+   "id",
+   "article_id",
+   "user_id",
+   "progress_pct",
+   "completed_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "article_id": "str_or_null",
+   "completed_at": "null",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "progress_pct": "int",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "awards": {
+  "cols": [
+   "id",
+   "season",
+   "place",
+   "subject_type",
+   "subject_id",
+   "prize_title",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "place": "int",
+   "prize_title": "str",
+   "season": "str",
+   "subject_id": "str_or_null",
+   "subject_type": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "blog_posts": {
+  "cols": [
+   "id",
+   "id_client",
+   "author_id",
+   "business_id",
+   "project_id",
+   "kind",
+   "title",
+   "body",
+   "media",
+   "is_premium",
+   "status",
+   "deleted_at",
+   "moderation_status",
+   "ai_verdict",
+   "moderation_reason",
+   "likes_count",
+   "comments_count",
+   "edited_at",
+   "published_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "ai_verdict": "null",
+   "author_id": "str_or_null",
+   "body": "str",
+   "business_id": "null",
+   "comments_count": "int",
+   "created_at": "str_or_null",
+   "deleted_at": "null",
+   "edited_at": "null",
+   "id": "str",
+   "id_client": "null",
+   "is_premium": "bool",
+   "is_seed": "bool",
+   "kind": "str",
+   "likes_count": "int",
+   "media": "jsonb",
+   "moderation_reason": "null",
+   "moderation_status": "str",
+   "project_id": "null",
+   "published_at": "str_or_null",
+   "status": "str",
+   "title": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "bot_replies": {
+  "cols": [
+   "id",
+   "pattern_hint",
+   "reply_text",
+   "delay_ms",
+   "scope",
+   "active",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "active": "bool",
+   "created_at": "str_or_null",
+   "delay_ms": "int",
+   "id": "str",
+   "is_seed": "bool",
+   "pattern_hint": "null",
+   "reply_text": "str",
+   "scope": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "businesses": {
+  "cols": [
+   "id",
+   "owner_id",
+   "name",
+   "industry",
+   "city",
+   "stage",
+   "description",
+   "finance",
+   "logo_url",
+   "site_url",
+   "tg_url",
+   "project_id",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "city": "str",
+   "created_at": "str_or_null",
+   "description": "str",
+   "finance": "jsonb",
+   "id": "str",
+   "industry": "str",
+   "is_seed": "bool",
+   "logo_url": "null",
+   "name": "str",
+   "owner_id": "str_or_null",
+   "project_id": "null",
+   "site_url": "null",
+   "stage": "str",
+   "tg_url": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "certificates": {
+  "cols": [
+   "id",
+   "user_id",
+   "article_id",
+   "number",
+   "title",
+   "issued_at",
+   "is_paid",
+   "price",
+   "pdf_url",
+   "status",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "article_id": "str_or_null",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_paid": "bool",
+   "is_seed": "bool",
+   "issued_at": "str_or_null",
+   "number": "str",
+   "pdf_url": "str",
+   "price": "int",
+   "status": "str",
+   "title": "str",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "challenge_progress": {
+  "cols": [
+   "id",
+   "challenge_id",
+   "ten_id",
+   "user_id",
+   "points",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "challenge_id": "str_or_null",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "points": "int",
+   "ten_id": "str_or_null",
+   "updated_at": "str_or_null",
+   "user_id": "null"
+  }
+ },
+ "challenges": {
+  "cols": [
+   "id",
+   "title",
+   "description",
+   "rules",
+   "starts_at",
+   "ends_at",
+   "scoring",
+   "prize",
+   "status",
+   "scope",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "description": "str",
+   "ends_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "prize": "str",
+   "rules": "jsonb",
+   "scope": "str",
+   "scoring": "jsonb",
+   "starts_at": "str_or_null",
+   "status": "str",
+   "title": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "chat_members": {
+  "cols": [
+   "id",
+   "chat_id",
+   "user_id",
+   "role",
+   "joined_at",
+   "muted_until",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "chat_id": "str_or_null",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "joined_at": "int",
+   "muted_until": "null",
+   "role": "str",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "chats": {
+  "cols": [
+   "id",
+   "type",
+   "title",
+   "avatar_url",
+   "linked_project_id",
+   "linked_contract_id",
+   "visibility",
+   "pinned_context",
+   "created_by",
+   "last_message_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "avatar_url": "null",
+   "created_at": "str_or_null",
+   "created_by": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "last_message_at": "str_or_null",
+   "linked_contract_id": "null",
+   "linked_project_id": "null",
+   "pinned_context": "jsonb",
+   "title": "null",
+   "type": "str",
+   "updated_at": "str_or_null",
+   "visibility": "str"
+  }
+ },
+ "comments": {
+  "cols": [
+   "id",
+   "post_id",
+   "author_id",
+   "parent_id",
+   "body",
+   "status",
+   "removed_reason",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "author_id": "str_or_null",
+   "body": "str",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "parent_id": "null",
+   "post_id": "str_or_null",
+   "removed_reason": "null",
+   "status": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "community_profile": {
+  "cols": [
+   "id",
+   "single_row_guard",
+   "name",
+   "tagline",
+   "logo_url",
+   "theme_overrides",
+   "support_chat_id",
+   "legal_disclaimer_invest",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "legal_disclaimer_invest": "str",
+   "logo_url": "null",
+   "name": "str",
+   "single_row_guard": "bool",
+   "support_chat_id": "null",
+   "tagline": "str",
+   "theme_overrides": "jsonb",
+   "updated_at": "str_or_null"
+  }
+ },
+ "contract_events": {
+  "cols": [
+   "id",
+   "contract_id",
+   "from_status",
+   "to_status",
+   "actor_id",
+   "note",
+   "event_date",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "actor_id": "str_or_null",
+   "contract_id": "str_or_null",
+   "created_at": "str_or_null",
+   "event_date": "str",
+   "from_status": "str",
+   "id": "str",
+   "is_seed": "bool",
+   "note": "str",
+   "to_status": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "contract_offers": {
+  "cols": [
+   "id",
+   "contract_id",
+   "lender_id",
+   "amount_offered",
+   "message",
+   "status",
+   "decided_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "amount_offered": "int",
+   "contract_id": "str_or_null",
+   "created_at": "str_or_null",
+   "decided_at": "null",
+   "id": "str",
+   "is_seed": "bool",
+   "lender_id": "str_or_null",
+   "message": "str",
+   "status": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "contracts": {
+  "cols": [
+   "id",
+   "code",
+   "borrower_id",
+   "lender_id",
+   "guarantor_id",
+   "amount",
+   "term_days",
+   "rate_pct",
+   "overpay",
+   "total_due",
+   "schedule",
+   "purpose",
+   "conditions",
+   "collateral_type",
+   "collateral_detail",
+   "due_date",
+   "status",
+   "is_public",
+   "signed_at_borrower",
+   "signed_at_lender",
+   "borrower_rating",
+   "published_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "amount": "int",
+   "borrower_id": "str_or_null",
+   "borrower_rating": "num",
+   "code": "str",
+   "collateral_detail": "null",
+   "collateral_type": "str",
+   "conditions": "null",
+   "created_at": "str_or_null",
+   "due_date": "str",
+   "guarantor_id": "str_or_null",
+   "id": "str",
+   "is_public": "bool",
+   "is_seed": "bool",
+   "lender_id": "null",
+   "overpay": "int",
+   "published_at": "str_or_null",
+   "purpose": "str",
+   "rate_pct": "num",
+   "schedule": "str",
+   "signed_at_borrower": "null",
+   "signed_at_lender": "null",
+   "status": "str",
+   "term_days": "int",
+   "total_due": "int",
+   "updated_at": "str_or_null"
+  }
+ },
+ "entitlements": {
+  "cols": [
+   "id",
+   "user_id",
+   "kind",
+   "ref_id",
+   "feature_keys",
+   "status",
+   "starts_at",
+   "expires_at",
+   "granted_by",
+   "amount_snapshot",
+   "revoked_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "amount_snapshot": "int",
+   "created_at": "str_or_null",
+   "expires_at": "str_or_null",
+   "feature_keys": "textarr",
+   "granted_by": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "kind": "str",
+   "ref_id": "str_or_null",
+   "revoked_at": "null",
+   "starts_at": "str_or_null",
+   "status": "str",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "event_participants": {
+  "cols": [
+   "id",
+   "event_id",
+   "user_id",
+   "response",
+   "responded_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "event_id": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "responded_at": "str_or_null",
+   "response": "str",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "events_calendar": {
+  "cols": [
+   "id",
+   "owner_id",
+   "title",
+   "type",
+   "starts_at",
+   "ends_at",
+   "all_day",
+   "location",
+   "is_online",
+   "description",
+   "project_id",
+   "business_id",
+   "visibility",
+   "cancelled_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "all_day": "bool",
+   "business_id": "null",
+   "cancelled_at": "null",
+   "created_at": "str_or_null",
+   "description": "null",
+   "ends_at": "str_or_null",
+   "id": "str",
+   "is_online": "bool",
+   "is_seed": "bool",
+   "location": "str",
+   "owner_id": "str_or_null",
+   "project_id": "null",
+   "starts_at": "str_or_null",
+   "title": "str",
+   "type": "str",
+   "updated_at": "str_or_null",
+   "visibility": "str"
+  }
+ },
+ "follows": {
+  "cols": [
+   "id",
+   "follower_id",
+   "target_type",
+   "target_id",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "follower_id": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "target_id": "str_or_null",
+   "target_type": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "knowledge_articles": {
+  "cols": [
+   "id",
+   "section_id",
+   "kind",
+   "title",
+   "cover_url",
+   "body",
+   "read_minutes",
+   "is_premium",
+   "qualification_requirement_id",
+   "pass_threshold_pct",
+   "sort_order",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "body": "jsonb",
+   "cover_url": "str",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_premium": "bool",
+   "is_seed": "bool",
+   "kind": "str",
+   "pass_threshold_pct": "int",
+   "qualification_requirement_id": "null",
+   "read_minutes": "int",
+   "section_id": "str_or_null",
+   "sort_order": "int",
+   "title": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "knowledge_sections": {
+  "cols": [
+   "id",
+   "title",
+   "cover_url",
+   "description",
+   "sort_order",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "cover_url": "str",
+   "created_at": "str_or_null",
+   "description": "str",
+   "id": "str",
+   "is_seed": "bool",
+   "sort_order": "int",
+   "title": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "likes": {
+  "cols": [
+   "id",
+   "post_id",
+   "user_id",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "post_id": "str_or_null",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "messages": {
+  "cols": [
+   "id",
+   "chat_id",
+   "sender_id",
+   "kind",
+   "body",
+   "media_url",
+   "system_payload",
+   "read_by",
+   "delivered_at",
+   "client_ref",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "body": "str",
+   "chat_id": "str_or_null",
+   "client_ref": "str",
+   "created_at": "str_or_null",
+   "delivered_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "kind": "str",
+   "media_url": "null",
+   "read_by": "uuidarr",
+   "sender_id": "str_or_null",
+   "system_payload": "jsonb",
+   "updated_at": "str_or_null"
+  }
+ },
+ "moderation_queue": {
+  "cols": [
+   "id",
+   "item_type",
+   "item_id",
+   "source",
+   "status",
+   "ai_verdict",
+   "reviewer_id",
+   "decision_note",
+   "decided_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "ai_verdict": "null",
+   "created_at": "str_or_null",
+   "decided_at": "null",
+   "decision_note": "null",
+   "id": "str",
+   "is_seed": "bool",
+   "item_id": "str_or_null",
+   "item_type": "str",
+   "reviewer_id": "null",
+   "source": "str",
+   "status": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "notifications": {
+  "cols": [
+   "id",
+   "user_id",
+   "type",
+   "payload",
+   "read_at",
+   "actor_id",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "actor_id": "str_or_null",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "payload": "jsonb",
+   "read_at": "str_or_null",
+   "type": "str",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "payments_demo": {
+  "cols": [
+   "id",
+   "user_id",
+   "plan_code",
+   "option_code",
+   "period",
+   "amount",
+   "status",
+   "simulated_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "amount": "int",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "option_code": "null",
+   "period": "str",
+   "plan_code": "null",
+   "simulated_at": "str_or_null",
+   "status": "str",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "plan_options": {
+  "cols": [
+   "id",
+   "code",
+   "name",
+   "price_month",
+   "feature_key",
+   "available_in",
+   "active",
+   "sort_order",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "active": "bool",
+   "available_in": "textarr",
+   "code": "str",
+   "created_at": "str_or_null",
+   "feature_key": "str",
+   "id": "str",
+   "is_seed": "bool",
+   "name": "str",
+   "price_month": "int",
+   "sort_order": "int",
+   "updated_at": "str_or_null"
+  }
+ },
+ "profiles": {
+  "cols": [
+   "id",
+   "user_id",
+   "bio",
+   "city",
+   "gender",
+   "direction",
+   "interests",
+   "links",
+   "onboarding_completed",
+   "onboarding_step",
+   "kyc_status",
+   "kyc_steps",
+   "kyc_provider_ref",
+   "verified_at",
+   "feed_filter_presets",
+   "notification_prefs",
+   "privacy",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "bio": "str",
+   "city": "str",
+   "created_at": "str_or_null",
+   "direction": "str",
+   "feed_filter_presets": "jsonb",
+   "gender": "str",
+   "id": "str",
+   "interests": "textarr",
+   "is_seed": "bool",
+   "kyc_provider_ref": "null",
+   "kyc_status": "str",
+   "kyc_steps": "jsonb",
+   "links": "jsonb",
+   "notification_prefs": "jsonb",
+   "onboarding_completed": "bool",
+   "onboarding_step": "int",
+   "privacy": "jsonb",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null",
+   "verified_at": "str_or_null"
+  }
+ },
+ "project_documents": {
+  "cols": [
+   "id",
+   "project_id",
+   "doc_type",
+   "title",
+   "file_url",
+   "size_bytes",
+   "is_premium",
+   "for_user_id",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "doc_type": "str",
+   "file_url": "str",
+   "for_user_id": "null",
+   "id": "str",
+   "is_premium": "bool",
+   "is_seed": "bool",
+   "project_id": "str_or_null",
+   "size_bytes": "int",
+   "title": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "project_metrics": {
+  "cols": [
+   "id",
+   "project_id",
+   "name",
+   "plan",
+   "fact",
+   "sort_order",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "fact": "str",
+   "id": "str",
+   "is_seed": "bool",
+   "name": "str",
+   "plan": "str",
+   "project_id": "str_or_null",
+   "sort_order": "int",
+   "updated_at": "str_or_null"
+  }
+ },
+ "project_participants": {
+  "cols": [
+   "id",
+   "project_id",
+   "user_id",
+   "role",
+   "amount",
+   "share_pct",
+   "status",
+   "decision_note",
+   "decided_by",
+   "decided_at",
+   "signed_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "amount": "int",
+   "created_at": "str_or_null",
+   "decided_at": "str_or_null",
+   "decided_by": "null",
+   "decision_note": "null",
+   "id": "str",
+   "is_seed": "bool",
+   "project_id": "str_or_null",
+   "role": "str",
+   "share_pct": "null",
+   "signed_at": "str_or_null",
+   "status": "str",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "projects": {
+  "cols": [
+   "id",
+   "author_id",
+   "business_id",
+   "title",
+   "cover_url",
+   "description",
+   "sector",
+   "raise_amount",
+   "raised_amount",
+   "min_ticket",
+   "term_months",
+   "expected_return_pct",
+   "risks",
+   "collateral",
+   "slots_total",
+   "status",
+   "reject_reason",
+   "listed_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "author_id": "str_or_null",
+   "business_id": "null",
+   "collateral": "str",
+   "cover_url": "str",
+   "created_at": "str_or_null",
+   "description": "str",
+   "expected_return_pct": "num",
+   "id": "str",
+   "is_seed": "bool",
+   "listed_at": "str_or_null",
+   "min_ticket": "int",
+   "raise_amount": "int",
+   "raised_amount": "int",
+   "reject_reason": "null",
+   "risks": "jsonb",
+   "sector": "str",
+   "slots_total": "int",
+   "status": "str",
+   "term_months": "int",
+   "title": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "qualification_requirements": {
+  "cols": [
+   "id",
+   "qualification_id",
+   "type",
+   "ref_id",
+   "label",
+   "sort_order",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "label": "str",
+   "qualification_id": "str_or_null",
+   "ref_id": "str_or_null",
+   "sort_order": "int",
+   "type": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "qualifications": {
+  "cols": [
+   "id",
+   "code",
+   "name",
+   "description",
+   "requires_qualification_id",
+   "alt_paid_plan",
+   "feature_keys",
+   "sort_order",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "alt_paid_plan": "null",
+   "code": "str",
+   "created_at": "str_or_null",
+   "description": "str",
+   "feature_keys": "textarr",
+   "id": "str",
+   "is_seed": "bool",
+   "name": "str",
+   "requires_qualification_id": "null",
+   "sort_order": "int",
+   "updated_at": "str_or_null"
+  }
+ },
+ "ratings": {
+  "cols": [
+   "id",
+   "period",
+   "subject_type",
+   "subject_id",
+   "total_points",
+   "breakdown",
+   "position",
+   "computed_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "breakdown": "jsonb",
+   "computed_at": "str_or_null",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "period": "str",
+   "position": "int",
+   "subject_id": "str_or_null",
+   "subject_type": "str",
+   "total_points": "int",
+   "updated_at": "str_or_null"
+  }
+ },
+ "reports": {
+  "cols": [
+   "id",
+   "reporter_id",
+   "target_type",
+   "target_id",
+   "reason_code",
+   "comment",
+   "status",
+   "resolved_by",
+   "resolved_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "comment": "null",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "reason_code": "str",
+   "reporter_id": "str_or_null",
+   "resolved_at": "null",
+   "resolved_by": "null",
+   "status": "str",
+   "target_id": "str_or_null",
+   "target_type": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "stories": {
+  "cols": [
+   "id",
+   "author_id",
+   "media",
+   "expires_at",
+   "views_count",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "author_id": "str_or_null",
+   "created_at": "str_or_null",
+   "expires_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "media": "jsonb",
+   "updated_at": "str_or_null",
+   "views_count": "int"
+  }
+ },
+ "subscription_plans": {
+  "cols": [
+   "id",
+   "code",
+   "name",
+   "price_month",
+   "price_year",
+   "features",
+   "feature_keys",
+   "highlight",
+   "sort_order",
+   "active",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "active": "bool",
+   "code": "str",
+   "created_at": "str_or_null",
+   "feature_keys": "textarr",
+   "features": "jsonb",
+   "highlight": "bool",
+   "id": "str",
+   "is_seed": "bool",
+   "name": "str",
+   "price_month": "int",
+   "price_year": "int",
+   "sort_order": "int",
+   "updated_at": "str_or_null"
+  }
+ },
+ "ten_events": {
+  "cols": [
+   "id",
+   "ten_id",
+   "kind",
+   "title",
+   "points_delta",
+   "user_id",
+   "event_date",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "event_date": "str",
+   "id": "str",
+   "is_seed": "bool",
+   "kind": "str",
+   "points_delta": "int",
+   "ten_id": "str_or_null",
+   "title": "str",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "ten_invites": {
+  "cols": [
+   "id",
+   "ten_id",
+   "from_user_id",
+   "to_user_id",
+   "status",
+   "expires_at",
+   "responded_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "expires_at": "str_or_null",
+   "from_user_id": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "responded_at": "null",
+   "status": "str",
+   "ten_id": "str_or_null",
+   "to_user_id": "str_or_null",
+   "updated_at": "str_or_null"
+  }
+ },
+ "ten_members": {
+  "cols": [
+   "id",
+   "ten_id",
+   "user_id",
+   "joined_at",
+   "left_at",
+   "personal_points",
+   "role",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "joined_at": "str_or_null",
+   "left_at": "null",
+   "personal_points": "int",
+   "role": "str",
+   "ten_id": "str_or_null",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "tens": {
+  "cols": [
+   "id",
+   "name",
+   "emblem_url",
+   "color",
+   "clan_id",
+   "bio",
+   "season_points",
+   "metrics",
+   "is_private_stats",
+   "captain_user_id",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "bio": "str",
+   "captain_user_id": "str_or_null",
+   "clan_id": "null",
+   "color": "str",
+   "created_at": "str_or_null",
+   "emblem_url": "str",
+   "id": "str",
+   "is_private_stats": "bool",
+   "is_seed": "bool",
+   "metrics": "jsonb",
+   "name": "str",
+   "season_points": "int",
+   "updated_at": "str_or_null"
+  }
+ },
+ "test_attempts": {
+  "cols": [
+   "id",
+   "test_id",
+   "user_id",
+   "score_pct",
+   "passed",
+   "answers",
+   "attempted_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "answers": "jsonb",
+   "attempted_at": "str_or_null",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "passed": "bool",
+   "score_pct": "int",
+   "test_id": "str_or_null",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ },
+ "test_questions": {
+  "cols": [
+   "id",
+   "article_id",
+   "question",
+   "options",
+   "correct_index",
+   "sort_order",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "article_id": "str_or_null",
+   "correct_index": "int",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "options": "jsonb",
+   "question": "str",
+   "sort_order": "int",
+   "updated_at": "str_or_null"
+  }
+ },
+ "users": {
+  "cols": [
+   "id",
+   "phone",
+   "display_name",
+   "avatar_url",
+   "role_set",
+   "status",
+   "blocked_reason",
+   "last_seen_at",
+   "deleted_at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "avatar_url": "str",
+   "blocked_reason": "null",
+   "created_at": "str_or_null",
+   "deleted_at": "null",
+   "display_name": "str",
+   "id": "str",
+   "is_seed": "bool",
+   "last_seen_at": "str_or_null",
+   "phone": "str",
+   "role_set": "textarr",
+   "status": "str",
+   "updated_at": "str_or_null"
+  }
+ },
+ "view_events": {
+  "cols": [
+   "id",
+   "user_id",
+   "screen",
+   "at",
+   "created_at",
+   "updated_at",
+   "is_seed"
+  ],
+  "kinds": {
+   "at": "str",
+   "created_at": "str_or_null",
+   "id": "str",
+   "is_seed": "bool",
+   "screen": "str",
+   "updated_at": "str_or_null",
+   "user_id": "str_or_null"
+  }
+ }
+}
