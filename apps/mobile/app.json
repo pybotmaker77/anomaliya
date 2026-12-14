@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "АномалиЯ",
+    "slug": "anomaliya",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "anomaliya",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0B10",
+    "splash": {
+      "backgroundColor": "#0B0B10",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "android": {
+      "package": "app.anomaliya.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0B10"
+      },
+      "softwareKeyboardLayoutMode": "pan"
+    },
+    "plugins": ["expo-font"],
+    "extra": {},
+    "updates": {
+      "enabled": true,
+      "fallbackToCacheTimeout": 4000,
+      "url": "https://u.expo.dev/REPLACE_WITH_EAS_PROJECT_ID"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "channel": "preview"
+  }
+}
