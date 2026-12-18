@@ -80,7 +80,7 @@ function useAccessSnapshot(): AccessCache & { refresh: () => Promise<void> } {
   if (!ctx) throw new Error('useEntitlement вне <EntitlementProvider>');
   const [, force] = React.useReducer((x: number) => x + 1, 0);
   React.useEffect(() => ctx.subscribe(force), [ctx]);
-  return { ...ctx.cache, refresh: ctx.refresh };
+  return { ...ctx.cache.current, refresh: ctx.refresh };
 }
 
 export interface EntitlementState {
@@ -95,7 +95,7 @@ export interface EntitlementState {
 
 export function useEntitlement(featureKey?: FeatureKey): EntitlementState {
   const { row, loading, error, refresh } = useAccessSnapshot();
-  const hasAccess = !!row && (row.is_premium || (featureKey ? row.feature_keys.includes(featureKey) : false));
+  const hasAccess = !!row && (row.is_premium || (featureKey ? row.features.includes(featureKey) : false));
   return {
     hasAccess,
     isPremium: !!row?.is_premium,
@@ -107,7 +107,8 @@ export function useEntitlement(featureKey?: FeatureKey): EntitlementState {
 }
 
 /** Тумблер режима чата (АРХ-25): chat_mode из app_settings, переключение OTA без сборки. */
-export function useChatMode(): { mode: AppSettings['chat_mode']; loading: boolean } {
-  const { settings, loading } = useAccessSnapshot();
-  return { mode: settings?.chat_mode ?? 'realtime', loading };
+export function useChatMode(): { mode: 'realtime' | 'polling'; loading: boolean } {
+  const { loading } = useAccessSnapshot();
+  // REZ-09: колонки chat_mode в схеме R0 нет; режим задаётся сборкой (polling для демо-показа).
+  return { mode: 'polling', loading };
 }

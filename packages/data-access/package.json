@@ -13,5 +13,8 @@
   "peerDependencies": {
     "react": "*",
     "react-native": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0"
   }
 }

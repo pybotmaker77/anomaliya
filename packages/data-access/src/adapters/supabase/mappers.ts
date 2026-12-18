@@ -1,5 +1,4 @@
-import type {
-  AppSettings,
+import type {AppSettings,
   BlogPost,
   ChatMessage,
   ChatSummary,
@@ -7,8 +6,7 @@ import type {
   KycStatus,
   MediaRef,
   Profile,
-  UserAccessRow,
-} from '../../types';
+  UserAccessRow, ChatMode} from '../../types';
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- raw→domain маппинг изолирован в адаптере */
 

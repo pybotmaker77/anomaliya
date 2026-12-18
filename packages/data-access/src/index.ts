@@ -50,8 +50,6 @@ let _port: DataPort | null = null;
  * Один экземпляр на приложение; провайдеры UI принимают его как пропс.
  */
 export function createDataPort(): DataPort {
-  if (!_port) {
-    _port = isSupabaseConfigured() ? createSupabaseDataPort() : createMockDataPort();
-  }
+  _port ??= isSupabaseConfigured() ? createSupabaseDataPort() : createMockDataPort();
   return _port;
 }

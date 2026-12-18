@@ -142,7 +142,7 @@ export function createSupabaseDataPort(): DataPort {
         if (before) q = q.lt('created_at', before);
         const { data, error } = await q;
         if (error) throw error;
-        const items = (data ?? []).map(mapMessage).reverse();
+        const items = (data ?? []).map((r) => mapMessage(r)).reverse();
         return { items, nextCursor: items.length === limit ? items[0]!.created_at : null };
       } catch (e) {
         throw normalizeError(e);

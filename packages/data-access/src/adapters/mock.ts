@@ -1,5 +1,5 @@
-import type { AuthPort, DataPort, Page } from '../../port';
-import type { AppSettings, BlogPost, ChatMessage, ChatSummary, UserAccessRow } from '../../types';
+import type { AuthPort, DataPort, Page } from '../port';
+import type { AppSettings, BlogPost, ChatMessage, ChatSummary, UserAccessRow } from '../types';
 
 /**
  * Mock-адаптер для запуска без Supabase-среды (R0-каркас, стенд QA до R0-деплоя D2).
@@ -65,7 +65,7 @@ const settings: AppSettings = {
   season_starts_at: null,
 };
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const wait = (ms: number) => new Promise<void>((resolve) => { setTimeout(() => resolve(), ms); });
 async function net<T>(v: T): Promise<T> {
   await wait(250);
   if (!mockOnline) throw Object.assign(new TypeError('failed to fetch'));
