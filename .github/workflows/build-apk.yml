@@ -44,6 +44,8 @@ jobs:
           EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
+          # Compose 1.5.15 требует Kotlin >= 1.9.25 (шаблон RN 0.76 генерирует 1.9.24)
+          grep -rl '1\.9\.24' apps/mobile/android --include='*.gradle' --include='*.properties' --include='*.toml' | xargs -r sed -i 's/1\.9\.24/1.9.25/g'
           keytool -genkeypair -v -keystore $RUNNER_TEMP/demo.keystore \
             -storepass anomaliya-demo -keypass anomaliya-demo -alias demo \
             -keyalg RSA -keysize 2048 -validity 10000 \
