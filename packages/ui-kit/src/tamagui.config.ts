@@ -39,7 +39,7 @@ export const tamaguiConfig = createTamagui({
     },
   },
   tokens: {
-    color: Object.fromEntries(Object.entries(colors).map(([k]) => [k, k])),
+    color: Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, v])),
     space: { ...spacing },
     radius: { xs: radius.xs, sm: radius.sm, md: radius.md, lg: radius.lg, full: radius.full },
     fontSize: Object.fromEntries(

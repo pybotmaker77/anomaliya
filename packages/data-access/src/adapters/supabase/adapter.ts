@@ -153,7 +153,7 @@ export function createSupabaseDataPort(): DataPort {
       try {
         const { data, error } = await supabase()
           .from('messages')
-          .insert({ chat_id: chatId, text, client_id: clientId, delivery: 'sent' })
+          .insert({ chat_id: chatId, body: text, client_ref: clientId, kind: 'text' })
           .select()
           .single();
         if (error) throw error;

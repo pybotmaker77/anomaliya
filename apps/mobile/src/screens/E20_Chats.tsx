@@ -20,10 +20,11 @@ export function ChatsListScreen(): React.JSX.Element {
 
   // Подписка активного экрана (АРХ-21): в realtime-режиме события идут каналом,
   // в polling provider сам дёргает onPoll каждые 3 с.
-  React.useEffect(
-    () => link.registerSubscription('e20-chats', () => res.reload()),
-    [link, res],
-  );
+      const reloadChats = res.reload;
+    React.useEffect(
+      () => link.registerSubscription('e20-chats', () => reloadChats()),
+      [link, reloadChats],
+    );
 
   return (
     <AnScreen
