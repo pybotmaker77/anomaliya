@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, type ViewStyle } from 'react-native';
 
-import { bg, radius as r, spacing, stroke } from '@anomaliya/tokens';
+import { bg, radius as r, stroke } from '@anomaliya/tokens';
 
 export type SkeletonVariant = 'row' | 'card' | 'list' | 'avatar' | 'line';
 

@@ -52,13 +52,13 @@ export function App(): React.JSX.Element {
   return (
     <AppContext.Provider value={port}>
       <EntitlementProvider port={port}>
-        <Shell port={port} />
+        <Shell />
       </EntitlementProvider>
     </AppContext.Provider>
   );
 }
 
-function Shell({ port }: { port: DataPort }): React.JSX.Element {
+function Shell(): React.JSX.Element {
   const { mode } = useChatMode();
   return (
     <RealtimeProvider transport={transport} chatMode={mode}>

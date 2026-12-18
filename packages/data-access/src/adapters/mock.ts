@@ -14,11 +14,18 @@ export const setMockOnline = (v: boolean) => {
 const now = Date.now();
 const iso = (minAgo: number) => new Date(now - minAgo * 60_000).toISOString();
 
-const posts: BlogPost[] = [1, 2, 3, 4].map((i) => ({
+const posts: BlogPost[] = [1, 2, 3, 4].map((i) => {
+  const text = i === 4
+    ? 'Закрытая аналитика рынка: как мы считали unit-экономику десятка. Только для подписчиков.'
+    : `Демонстрационный пост №${i}: синтетический контент для витрины R0.`;
+  return {
   id: `p${i}`,
   author_id: `u${i}`,
   author_name: ['Анна Ковалёва', 'Дмитрий Орлов', 'Мария Светлова', 'Игорь Тен'][i - 1]!,
   author_avatar_url: null,
+  title: `Пост №${i}`,
+  body: text,
+  media: [],
   text:
     i === 4
       ? 'Закрытая аналитика рынка: как мы считали unit-экономику десятка. Только для подписчиков.'
@@ -31,7 +38,8 @@ const posts: BlogPost[] = [1, 2, 3, 4].map((i) => ({
   comments_count: 3 * i,
   liked_by_me: false,
   created_at: iso(i * 37),
-}));
+  };
+});
 
 const chats: ChatSummary[] = [
   { id: 'c1', type: 'direct', title: 'Дмитрий Орлов', last_message_text: 'Скину выгрузку завтра', last_message_at: iso(4), unread_count: 2, pinned_entity: null },
@@ -40,9 +48,9 @@ const chats: ChatSummary[] = [
 ];
 
 const messages: ChatMessage[] = [
-  { id: 'm1', chat_id: 'c1', sender_id: 'u2', text: 'Привет! Видел твой пост про юнит-экономику', media_url: null, client_id: 'm1', delivery: 'read', created_at: iso(30) },
-  { id: 'm2', chat_id: 'c1', sender_id: 'me', text: 'Да, могу скинуть таблицу', media_url: null, client_id: 'm2', delivery: 'delivered', created_at: iso(28) },
-  { id: 'm3', chat_id: 'c1', sender_id: 'u2', text: 'Скину выгрузку завтра', media_url: null, client_id: 'm3', delivery: 'read', created_at: iso(4) },
+    { id: 'm1', chat_id: 'c1', sender_id: 'u2', kind: 'text', body: 'Привет! Видел твой пост про юнит-экономику', text: 'Привет! Видел твой пост про юнит-экономику',    media_url: null, client_ref: 'm1', client_id: 'm1', read_by: ['me'],    delivered_at: iso(30), delivery: 'read', created_at: iso(30) },
+    { id: 'm2', chat_id: 'c1', sender_id: 'me', kind: 'text', body: 'Да, могу скинуть таблицу', text: 'Да, могу скинуть таблицу',    media_url: null, client_ref: 'm2', client_id: 'm2', read_by: [],    delivered_at: iso(28), delivery: 'delivered', created_at: iso(28) },
+    { id: 'm3', chat_id: 'c1', sender_id: 'u2', kind: 'text', body: 'Скину выгрузку завтра', text: 'Скину выгрузку завтра',    media_url: null, client_ref: 'm3', client_id: 'm3', read_by: ['me'],    delivered_at: iso(4), delivery: 'read', created_at: iso(4) },
 ];
 
 const access: UserAccessRow = {
@@ -91,7 +99,7 @@ export function createMockDataPort(): DataPort {
     chats: () => net(chats),
     messages: async (chatId) => net<Page<ChatMessage>>({ items: messages.filter((m) => m.chat_id === chatId), nextCursor: null }),
     sendMessage: async (chatId, clientId, text) =>
-      net({ id: clientId, chat_id: chatId, sender_id: 'me', text, media_url: null, client_id: clientId, delivery: 'sent', created_at: new Date().toISOString() }),
+      net({ id: clientId, chat_id: chatId, sender_id: 'me', kind: 'text' as const, body: text, text, media_url: null, client_ref: clientId, client_id: clientId, read_by: [] as string[], delivered_at: null, delivery: 'sent' as const, created_at: new Date().toISOString() }),
     markRead: async () => net(undefined),
     userAccess: () => net(access),
     appSettings: () => net(settings),

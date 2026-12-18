@@ -17,6 +17,7 @@ export function GenericDetail(props: {
   title: string;
   code: string;
   load: (port: ReturnType<typeof useAppPort>) => Promise<unknown>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   render: (data: any) => React.ReactNode;
 }): React.JSX.Element {
   const port = useAppPort();
@@ -36,7 +37,6 @@ export function GenericDetail(props: {
 
 /** E13 пост: базовая карточка контента (полная — D1-12). */
 export function PostDetailScreen({ route }: { route: RouteProp<RootStackParamList, 'PostDetail'> }): React.JSX.Element {
-  const port = useAppPort();
   return (
     <GenericDetail
       code="E13"
