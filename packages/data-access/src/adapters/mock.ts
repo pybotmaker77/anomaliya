@@ -1,5 +1,5 @@
 import type { AuthPort, DataPort, Page } from '../port';
-import type { AppSettings, BlogPost, ChatMessage, ChatSummary, UserAccessRow } from '../types';
+import type {AppSettings, BlogPost, ChatMessage, ChatSummary, UserAccessRow, FeatureKey} from '../types';
 
 /**
  * Mock-адаптер для запуска без Supabase-среды (R0-каркас, стенд QA до R0-деплоя D2).
@@ -48,21 +48,15 @@ const messages: ChatMessage[] = [
 const access: UserAccessRow = {
   user_id: 'me',
   is_premium: false,
-  plan_code: null,
-  feature_keys: [],
-  kyc_status: 'none',
-  onboarding_completed: true,
-  demo_premium_mode: false,
+  features: [] as FeatureKey[],
 };
 
 const settings: AppSettings = {
-  chat_mode: 'realtime',
   demo_premium_mode: false,
   auto_moderate_listings: true,
   show_demo_panel: false,
   bot_replies_enabled: true,
-  kyc_demo_delay_sec: 3,
-  season_starts_at: null,
+  season_starts_at: new Date(Date.now() - 21 * 864e5).toISOString(),
 };
 
 const wait = (ms: number) => new Promise<void>((resolve) => { setTimeout(() => resolve(), ms); });
