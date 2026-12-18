@@ -37,12 +37,14 @@ jobs:
         env:
           EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          EXPO_PUBLIC_FORCE_MOCK: '1' # демо-витрина R0: встроенные данные, работает без сети
         run: cd apps/mobile && npx expo prebuild --platform android --no-install
 
       - name: Сборка release APK (подпись одноразовым демо-ключом)
         env:
           EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          EXPO_PUBLIC_FORCE_MOCK: '1' # демо-витрина R0: встроенные данные, работает без сети
         run: |
           # Compose Compiler 1.5.15 требует Kotlin 1.9.25; шаблон RN 0.76 даёт 1.9.24.
           # Слой 1: поднимаем версию Kotlin во всём дереве (включая node_modules/expo-*).
