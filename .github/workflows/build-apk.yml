@@ -1,0 +1,49 @@
+name: Build Android APK (облачная сборка, локальная среда не нужна)
+# Запуск: вкладка Actions -> "Build Android APK" -> Run workflow.
+# Перед первым запуском добавить в Settings -> Secrets and variables -> Actions:
+#   SUPABASE_URL, SUPABASE_ANON_KEY (из дашборда Supabase)
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: pnpm }
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+
+      - name: Установка зависимостей
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Проверка типов (не блокирует сборку, даёт отчёт)
+        run: pnpm -r typecheck
+        continue-on-error: true
+
+      - name: ESLint-гейты (NO_HEX_COLORS, границы слоёв)
+        run: pnpm exec eslint "packages/**/*.{ts,tsx}" "apps/**/*.{ts,tsx}" || echo "::warning::lint нашёл замечания — см. лог"
+
+      - name: Генерация нативного проекта Android
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: cd apps/mobile && npx expo prebuild --platform android --no-install
+
+      - name: Сборка release APK
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: cd apps/mobile/android && chmod +x gradlew && ./gradlew assembleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anomalija-R0.apk
+          path: apps/mobile/android/app/build/outputs/apk/release/*.apk
