@@ -1,7 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
 
-import { AnText, spacing } from '@anomaliya/ui-kit';
+import { AnText } from '@anomaliya/ui-kit';
+import { spacing } from '@anomaliya/tokens';
 
 /**
  * Реестр кодов экранов (ТЗ v2). Каркас R0 покрывает табы + E00/E70;

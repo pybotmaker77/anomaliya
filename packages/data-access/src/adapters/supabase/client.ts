@@ -11,6 +11,8 @@ const SUPABASE_URL = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').trim();
 const SUPABASE_ANON_KEY = (process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '').trim();
 
 export const isSupabaseConfigured = (): boolean =>
+  // Демо-режим R0: EXPO_PUBLIC_FORCE_MOCK=1 включает встроенные демо-данные (офлайн-витрина).
+  (process.env.EXPO_PUBLIC_FORCE_MOCK ?? '').trim() !== '1' &&
   SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 20;
 
 let _client: SupabaseClient | null = null;
