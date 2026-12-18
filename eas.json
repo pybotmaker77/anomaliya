@@ -1,0 +1,21 @@
+{
+  "cli": { "version": ">= 7.0.0", "appVersionSource": "remote" },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": { "buildType": "apk", "gradleCommand": ":app:assembleDebug" },
+      "env": { "APP_VARIANT": "development", "EXPO_PUBLIC_API_URL": "https://demo.anomaliya.app" }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": { "APP_VARIANT": "preview", "EXPO_PUBLIC_API_URL": "https://demo.anomaliya.app" }
+    },
+    "production": {
+      "autoIncrement": true,
+      "android": { "buildType": "app-bundle" }
+    }
+  },
+  "submit": { "production": {} }
+}
