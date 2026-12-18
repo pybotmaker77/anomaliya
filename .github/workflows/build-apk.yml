@@ -40,6 +40,15 @@ jobs:
           EXPO_PUBLIC_FORCE_MOCK: '1' # демо-витрина R0: встроенные данные, работает без сети
         run: cd apps/mobile && npx expo prebuild --platform android --no-install
 
+      # Кэш Gradle: зависимости и wrapper переживают прогоны (экономия 3-5 мин на тёплом кэше)
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('apps/mobile/package.json', 'pnpm-lock.yaml', '.github/workflows/build-apk.yml') }}
+          restore-keys: ${{ runner.os }}-gradle-
+
       - name: Сборка release APK (подпись одноразовым демо-ключом)
         env:
           EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -51,7 +60,7 @@ jobs:
           grep -rlF '1.9.24' apps/mobile/android node_modules/expo-modules-core node_modules/expo 2>/dev/null | xargs -r sed -i 's/1\.9\.24/1.9.25/g' || true
           # Слой 2: принудительно глушим проверку совместимости у ВСЕХ Kotlin-задач (в т.ч. expo-modules-core).
           printf '\nsubprojects { tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions { freeCompilerArgs += [\"-P\", \"plugin:androidx.compose.compiler.plugins.kotlin:suppressKotlinVersionCompatibilityCheck=true\"] } } }\n' >> apps/mobile/android/build.gradle
-          printf 'kotlin.version.override=1.9.25\n' >> apps/mobile/android/gradle.properties
+          printf 'kotlin.version.override=1.9.25\norg.gradle.parallel=true\norg.gradle.caching=true\norg.gradle.configureondemand=true\n' >> apps/mobile/android/gradle.properties
           keytool -genkeypair -v -keystore $RUNNER_TEMP/demo.keystore \
             -storepass anomaliya-demo -keypass anomaliya-demo -alias demo \
             -keyalg RSA -keysize 2048 -validity 10000 \
