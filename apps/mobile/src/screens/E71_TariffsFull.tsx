@@ -101,7 +101,7 @@ function PlanCard(props: { plan: TariffPlanView; current: boolean }): React.JSX.
     <AnBox padding={spacing.sp4} style={{ gap: spacing.sp2 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sp2 }}>
         <AnText variant="h4">{plan.name}</AnText>
-        {current ? <AnStatusChip label="Ваш тариф" tone="ok" /> : null}
+        {current ? <AnStatusChip label="Ваш тариф" tone="success" /> : null}
         {plan.highlight && !current ? <AnStatusChip label="Выбор сообщества" tone="info" /> : null}
       </View>
       {/* TODO: tagline убран — поля нет в TariffPlanView (см. таблицу соответствия). */}

@@ -185,13 +185,13 @@ function CertificateTile(props: { item: CertificateView }): React.JSX.Element {
         выдан {formatDateRu(item.issued_at)}
       </AnText>
       {revoked ? (
-        <AnStatusChip label="Отозван" tone="danger" />
+        <AnStatusChip label="Отозван" tone="error" />
       ) : item.pdf_url !== null ? (
-        <AnStatusChip label="PDF готов" tone="ok" />
+        <AnStatusChip label="PDF готов" tone="success" />
       ) : item.is_paid ? (
-        <AnGateBadge variant="lock-inline" title={`PDF за ${item.price !== null ? formatMoney(item.price) : 'оплату'}`} />
+        <AnGateBadge variant="lockCard" title={`PDF за ${item.price !== null ? formatMoney(item.price) : 'оплату'}`} />
       ) : (
-        <AnStatusChip label="Бесплатный" tone="ok" />
+        <AnStatusChip label="Бесплатный" tone="success" />
       )}
     </AnBox>
   );
