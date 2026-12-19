@@ -95,7 +95,7 @@ export function SettingsScreen({ phone, onSignOut }: SettingsScreenProps): React
           ))}
           <Row
             title="Кто видит мой профиль"
-            caption="Участники комьюнити (настройка подключается в Ф1)"
+            caption="Участники комьюнити"
           />
           <Row title="Показывать мои проекты" caption="Только подтверждённые записи" />
         </Section>

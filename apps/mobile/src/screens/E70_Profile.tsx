@@ -132,7 +132,7 @@ function Segmented<T extends string>({
 
 function TabBody({ tab }: { tab: TabKey }): React.JSX.Element {
   // Наполнение сегментов — задачи волны Ф1 (D1-11/D1-12); здесь геометрия без обмана пустоты.
-  return <AnEmptyish text={`Раздел «${tab}»: данные подключаются в Ф1`} />;
+  return <AnEmptyish text={`Раздел «${tab}» наполняется контентом сообщества`} />;
 }
 
 export function ProfileTabScreen(): React.JSX.Element {

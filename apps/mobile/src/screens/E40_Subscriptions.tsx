@@ -113,14 +113,14 @@ function planChip(
   expiresAt: string | null,
 ): { label: string; tone: CardStatusTone } {
   if (plan === null) {
-    return { label: 'Нет активного плана', tone: 'warn' };
+    return { label: 'Нет активного плана', tone: 'error' };
   }
   if (expiresAt === null) {
     return { label: 'Демо-доступ', tone: 'info' };
   }
   return daysLeft(expiresAt) <= 0
-    ? { label: 'Истекла', tone: 'warn' }
-    : { label: 'Активна', tone: 'ok' };
+    ? { label: 'Истекла', tone: 'error' }
+    : { label: 'Активна', tone: 'success' };
 }
 
 function deadlineLabel(expiresAt: string | null): string {

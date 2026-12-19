@@ -221,12 +221,11 @@ function MonthGrid(props: {
             <View key={day.dateISO} style={styles.cellWrap}>
               {/* Контракт см. шапку файла: ячейка knows только дату/флаги/точки событий. */}
               <AnCalendarCell
-                dateISO={day.dateISO}
-                dayNumber={parseDateISO(day.dateISO).d}
-                inMonth={day.inMonth}
+                day={parseDateISO(day.dateISO).d}
                 today={day.dateISO === TODAY_ISO}
                 selected={day.dateISO === props.selectedISO}
-                kinds={day.events.map((e) => e.kind as CalendarEventKind)}
+                outsideMonth={!day.inMonth}
+                eventKinds={day.events.map((e) => e.kind as CalendarEventKind)}
                 onPress={() => props.onSelect(day.dateISO)}
               />
             </View>
@@ -263,11 +262,9 @@ function DayEventRow(props: {
     <AnBox padding={spacing.sp3} style={styles.eventCard}>
       {/* Строка события: время/тип/название — штатный компонент календаря ui-kit. */}
       <AnCalendarDayRow
-        eventId={event.id}
         timeLabel={eventTimeLabel(event)}
         kind={event.kind as CalendarEventKind}
-        title={event.title}
-        cancelled={event.cancelled}
+        title={event.title + (event.cancelled ? ' · отменено' : '')}
       />
 
       <View style={styles.metaRow}>

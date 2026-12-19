@@ -13,6 +13,8 @@ export interface AsyncResource<T> {
   data: T | null;
   error: DataError | null;
   reload: () => void;
+  /** Фоновое обновление: НЕ показывает LOADING поверх контента (для поллинга). */
+  silentRefresh: () => void;
   /** Повтор последнего неудачного запроса без пересоздания экрана (G-3b). */
   retry: () => void;
 }
@@ -31,9 +33,10 @@ export function useAsyncResource<T>(
   lastLoad.current = load;
   const generation = React.useRef(0);
 
-  const run = React.useCallback(() => {
+  const run = React.useCallback((optsRun?: { silent?: boolean }) => {
+    const silent = optsRun?.silent === true;
     const myGen = ++generation.current;
-    setState((s) => ({ phase: 'loading', data: s.data, error: null }));
+    setState((s) => ({ phase: silent && s.data !== null ? s.phase : 'loading', data: s.data, error: null }));
     (async () => {
       // net_ok: при недоступной сети сразу G-3b, не дожидаясь таймаута запроса.
       const online = await port.networkProbe().catch(() => false);
@@ -49,6 +52,7 @@ export function useAsyncResource<T>(
         setState({ phase: empty ? 'empty' : 'ready', data, error: null });
       } catch (e) {
         if (myGen !== generation.current) return;
+        if (silent) return; // фоновый тик молчит: старый контент остаётся на экране
         const err = e as DataError;
         const phase: ScreenPhase = err.kind === 'network' ? 'errorNetwork' : 'errorServer';
         console.error('[screen]', err.message); // G-3c требует локальный лог
@@ -63,7 +67,7 @@ export function useAsyncResource<T>(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run, ...(opts.deps ?? [])]);
 
-  return { ...state, reload: run, retry: run };
+  return { ...state, reload: run, silentRefresh: () => run({ silent: true }), retry: run };
 }
 
 /** Запрос >15 с без ответа приравнивается к неудачному (предикат net_ok, 02b §0.2). */

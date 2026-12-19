@@ -20,10 +20,10 @@ export function ChatsListScreen(): React.JSX.Element {
 
   // Подписка активного экрана (АРХ-21): в realtime-режиме события идут каналом,
   // в polling provider сам дёргает onPoll каждые 3 с.
-      const reloadChats = res.reload;
+      const { silentRefresh } = res;
     React.useEffect(
-      () => link.registerSubscription('e20-chats', () => reloadChats()),
-      [link, reloadChats],
+      () => link.registerSubscription('e20-chats', () => silentRefresh()),
+      [link, silentRefresh],
     );
 
   return (
@@ -34,7 +34,7 @@ export function ChatsListScreen(): React.JSX.Element {
       onRetry={res.retry}
       emptyTitle="Сообщений пока нет"
       emptyCaption="Напишите первым участнику из профиля или поиска"
-      header={<LinkBanner mode={mode} />}
+      header={null}
     >
       <FlatList
         data={res.data ?? []}
@@ -46,28 +46,6 @@ export function ChatsListScreen(): React.JSX.Element {
   );
 }
 
-function LinkBanner({ mode }: { mode: 'realtime' | 'polling' }): React.JSX.Element | null {
-  const link = useRealtimeLink();
-  if (link.linkState === 'reconnecting') {
-    return (
-      <View style={{ paddingVertical: spacing.sp1 }}>
-        <AnText variant="caption" color="secondary">
-          Переподключение…
-        </AnText>
-      </View>
-    );
-  }
-  if (mode === 'polling') {
-    return (
-      <View style={{ paddingVertical: spacing.sp1 }}>
-        <AnText variant="caption" color="muted">
-          Режим демонстрации: обновление каждые 3 с
-        </AnText>
-      </View>
-    );
-  }
-  return null;
-}
 
 function ChatRow({ chat }: { chat: ChatSummary }): React.JSX.Element {
   return (

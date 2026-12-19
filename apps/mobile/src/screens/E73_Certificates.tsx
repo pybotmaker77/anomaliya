@@ -104,9 +104,9 @@ function CertificateCard(props: {
           выдан {formatDateRu(item.issued_at)}
         </AnText>
         {revoked ? (
-          <AnStatusChip label="Отозван" tone="danger" />
+          <AnStatusChip label="Отозван" tone="error" />
         ) : (
-          <AnStatusChip label={item.is_paid ? 'Оплачен' : 'Бесплатный'} tone={item.is_paid ? 'ok' : 'info'} />
+          <AnStatusChip label={item.is_paid ? 'Оплачен' : 'Бесплатный'} tone={item.is_paid ? 'success' : 'info'} />
         )}
         {revoked ? (
           <AnText variant="caption" color="muted">

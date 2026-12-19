@@ -91,14 +91,15 @@ const messages: ChatMessage[] = [
     { id: 'm3', chat_id: 'c1', sender_id: 'u2', kind: 'text', body: 'Скину выгрузку завтра', text: 'Скину выгрузку завтра',    media_url: null, client_ref: 'm3', client_id: 'm3', read_by: ['me'],    delivered_at: iso(4), delivery: 'read', created_at: iso(4) },
 ];
 
-const access: UserAccessRow = {
-  user_id: 'me',
-  is_premium: false,
-  features: [] as FeatureKey[],
-};
+/**
+ * Демо-витрина: показываем продукт глазами ПРЕМИУМ-подписчика (иначе каждый экран
+ * перегорожен AnGateBadge «только для подписчиков»). Реальный доступ считается
+ * Supabase RLS/auth в боевом режиме; здесь это только витрина.
+ */
+const access: UserAccessRow = { user_id: 'me', is_premium: true, features: [] as FeatureKey[] };;
 
 const settings: AppSettings = {
-  demo_premium_mode: false,
+  demo_premium_mode: true,
   auto_moderate_listings: true,
   show_demo_panel: false,
   bot_replies_enabled: true,

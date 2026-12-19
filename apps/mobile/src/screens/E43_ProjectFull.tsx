@@ -38,7 +38,7 @@ import type { RootStackParamList } from '../navigation/screens';
 const STAGE_TONE: Record<ProjectStage, CardStatusTone> = {
   idea: 'neutral',
   recruiting: 'info',
-  in_progress: 'warning',
+  in_progress: 'gold',
   done: 'success',
 };
 
