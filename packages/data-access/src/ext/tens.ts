@@ -70,7 +70,7 @@ const PEOPLE: readonly Person[] = [
   person(1, 'Марина Ковалёва'), person(2, 'Игорь Дёмин'), person(3, 'Тимур Сафин'),
   person(4, 'Ольга Ветрова'), person(5, 'Павел Гущин'), person(6, 'Дина Абрамова'),
   person(7, 'Сергей Ланской'), person(8, 'Кира Мельник'), person(9, 'Роман Туктаров'),
-  person(10, 'Алина Ждан'),
+  person(10, 'Алина Ждан'), person(11, 'Рома Кашин'),
   { id: MY_USER_ID, name: 'Аня Соколова', avatarUrl: null },
   person(12, 'Виктор Пельть'), person(13, 'Женя Гладкова'), person(14, 'Артём Носов'),
   person(15, 'Ляйсан Каримова'), person(16, 'Глеб Ушаков'), person(17, 'Настя Рогова'),
@@ -83,8 +83,11 @@ const PEOPLE: readonly Person[] = [
 
 function personById(id: string): Person {
   const p = PEOPLE.find((x) => x.id === id);
-  if (!p) throw new Error(`tens-mock: неизвестный user_id ${id}`);
-  return p;
+  if (p) return p;
+  // Устойчивость демо-режима: неизвестный id НЕ роняет приложение (моки грузятся
+  // при импорте модуля — throw убивал весь APK на старте). Имя детерминировано из id.
+  const n = parseInt(id.replace(/\D+/g, ''), 10);
+  return { id, name: Number.isFinite(n) ? `Участник ${n}` : 'Участник', avatarUrl: null };
 }
 
 /* ─────────────────────────── десятки и составы ─────────────────────────── */
