@@ -8,8 +8,13 @@ import { AnGateBadge } from './AnGateBadge';
 import { AnStatusChip, type CardStatusTone } from './AnCard.post';
 
 /** Форматтер денег ru-RU + tabular (03 §1.4.16 Money formatter). */
+/** Сумма «12 345 ₽» без Intl: Hermes-сборки RN не гарантируют ICU (как даты в ext/subscriptions). */
 export function formatMoney(valueRub: number): string {
-  return `${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(valueRub)} ₽`;
+  const rounded = Math.round(valueRub);
+  const sign = rounded < 0 ? '-' : '';
+  const digits = Math.abs(rounded).toString();
+  const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+  return `${sign}${grouped} \u20BD`;
 }
 
 export interface MetricCell {

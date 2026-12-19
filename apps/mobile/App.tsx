@@ -64,13 +64,43 @@ const transport: RealtimeTransport = {
 
 export const AppContext = React.createContext<DataPort | null>(null);
 
+
+/* ── Перехватчик ошибок рендера: превращает чёрный экран в читаемый текст ─── */
+class RenderErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { error: Error | null }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error: Error): { error: Error } {
+    return { error };
+  }
+  override componentDidCatch(error: Error): void {
+    console.error('[render-crash]', error.message, error.stack);
+  }
+  override render(): React.ReactNode {
+    if (this.state.error === null) return this.props.children;
+    return React.createElement(
+      require('react-native').ScrollView,
+      { style: { flex: 1, backgroundColor: '#0B0B0F', padding: 20 } },
+      React.createElement(require('react-native').Text, { style: { color: '#E7C87A', fontSize: 15, fontWeight: '700' } }, 'Экран упал (демо-диагностика)'),
+      React.createElement(require('react-native').Text, { style: { color: '#FFFFFF', fontSize: 13, marginTop: 12, fontFamily: 'monospace' } }, String(this.state.error?.message ?? this.state.error)),
+      React.createElement(require('react-native').Text, { style: { color: '#9A9AA8', fontSize: 10, marginTop: 12, fontFamily: 'monospace' } }, String(this.state.error?.stack ?? '').slice(0, 1200)),
+    );
+  }
+}
+
 export function App(): React.JSX.Element {
   const port = React.useMemo(() => createDataPort(), []);
   return (
     <AppContext.Provider value={port}>
-      <EntitlementProvider port={port}>
-        <Shell />
-      </EntitlementProvider>
+      <RenderErrorBoundary>
+        <EntitlementProvider port={port}>
+          <Shell />
+        </EntitlementProvider>
+      </RenderErrorBoundary>
     </AppContext.Provider>
   );
 }
