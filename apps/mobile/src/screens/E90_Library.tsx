@@ -20,7 +20,7 @@ import {
 } from '@anomaliya/data-access/src/ext/knowledge';
 import { useAppPort } from '../hooks/useAppPort';
 import { useAsyncResource } from '../hooks/useAsyncResource';
-import { useEntitlement } from '../hooks/useEntitlement';
+import { useEntitlement } from '@anomaliya/data-access';
 
 /**
  * E90 — БИБЛИОТЕКА ЗНАНИЙ (порт на DataPort).

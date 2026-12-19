@@ -33,7 +33,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 // SINK(путь): модуль контекста приложения, отдающий DataPort — совпадает с
 // использованием useAppPort в остальных экранах волн Ф1 (E10/E14/…). При
 // расхождении пути в монорепе править только эту строку.
-import { useAppPort } from '../providers/AppProviders';
+import { useAppPort } from '../hooks/useAppPort';
 import type {
   CalendarEventView,
   RsvpDecision,

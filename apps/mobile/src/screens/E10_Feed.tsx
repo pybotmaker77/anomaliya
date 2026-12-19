@@ -4,7 +4,7 @@ import { FlatList, Pressable, RefreshControl, View } from 'react-native';
 import { bg, gold, radius as r, spacing, stroke } from '@anomaliya/tokens';
 import { AnPostCard, AnScreen, AnStoriesRing, AnText, type StoryItem } from '@anomaliya/ui-kit';
 import { useEntitlement, type BlogPost, type DataPort } from '@anomaliya/data-access';
-import { uploadMedia } from '@anomaliya/data-access/storage';
+import { uploadMedia } from '@anomaliya/data-access';
 
 import { CreatePostSheet, type CreatePostPayload } from '../components/feed/CreatePostSheet';
 import { useAsyncResource } from '../hooks/useAsyncResource';

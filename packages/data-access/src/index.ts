@@ -11,6 +11,8 @@ export type {
 export { isRlsDenied } from './port';
 export { normalizeError } from './errors';
 export { FEATURE_KEYS, type FeatureKey, type ChatMode } from './types';
+// Р1: все доменные и View-типы слоя данных одним флагом (ListingView, CalendarEventView, …)
+export * from './types';
 export type {
   AppSettings,
   BlogPost,

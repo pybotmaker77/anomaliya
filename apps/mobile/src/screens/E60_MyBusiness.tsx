@@ -83,7 +83,8 @@ import {
 } from '@anomaliya/ui-kit';
 // Синглтон адаптера порта (единственная точка замены BaaS, АРХ-26). Если в index-баре
 // пакета экспорт называется иначе — правится ровно эта строка + default в props.port.
-import { dataPort, type DataPort } from '@anomaliya/data-access';
+import { type DataPort } from '@anomaliya/data-access';
+import { useAppPort } from '../hooks/useAppPort';
 // DataError — нормализованный формат ошибки слоя (АРХ-26); тип берём по пути модуля порта.
 import type { DataError } from '@anomaliya/data-access/src/port';
 import type {
@@ -647,7 +648,8 @@ export interface MyBusinessScreenProps {
 }
 
 export function MyBusinessScreen(props: MyBusinessScreenProps = {}): React.JSX.Element {
-  const api = props.port ?? dataPort;
+  const ctxPort = useAppPort();
+  const api = props.port ?? ctxPort;
 
   const [phase, setPhase] = useState<ScreenPhase>('loading');
   const [serverMessage, setServerMessage] = useState<string | undefined>(undefined);
