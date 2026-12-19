@@ -53,3 +53,17 @@ export function createDataPort(): DataPort {
   _port ??= isSupabaseConfigured() ? createSupabaseDataPort() : createMockDataPort();
   return _port;
 }
+
+// --- Р1: доменные ext-модули волн Ф1 (моки вне канонического DataPort) ---
+// Полный детерминированный barrel: одна группа, все ext-модули волн Ф1.
+export * from './ext/calendar';
+export * from './ext/subscriptions';
+export * from './ext/business';
+export * from './ext/projects';
+export * from './ext/contracts';
+export * from './ext/tens';
+export * from './ext/knowledge';
+export * from './ext/notifications';
+export * from './ext/onboarding';
+// Файл создаётся параллельно (владелец волны Ф1-storage); строку не удалять до его появления.
+export * from './storage';

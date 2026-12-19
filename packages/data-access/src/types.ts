@@ -6,7 +6,7 @@
  * коллекций дни 1–2 Ф0), после неё эти интерфейсы заменяются сгенерированными.
  */
 
-import type { FeatureKey as SchemaFeatureKey } from '@anomaliya/types';
+import type { FeatureKey as SchemaFeatureKey, PlanCode } from '@anomaliya/types';
 
 export type UUID = string;
 export type IsoDateTime = string;
@@ -149,4 +149,293 @@ export interface AppSettings {
   bot_replies_enabled: boolean;
   /** REZ-40: канон timestamptz NOT NULL — был ложный `| null`. */
   season_starts_at: IsoDateTime;
+}
+
+/* ==================================================================== */
+/* Доменные View-типы волн Ф1 — проекции для методов DataPort.          */
+/* НЕ Row-типы: это подготовленные к рендеру проекции таблиц/вью схемы  */
+/* (02a), зеркальные ext-модулям волны Ф1 (src/ext/*) — мок-адаптер     */
+/* порта отдаёт те же данные, что ext-моки, чтобы экраны не мигали      */
+/* при переключении экрана с прямого мока на порт.                      */
+/* ==================================================================== */
+
+/* ---------------- Календарь / События (E30) ---------------- */
+
+/** Формат проведения события (зеркало ext/calendar.CalendarEventKind). */
+export type CalendarEventKindView = 'offline' | 'online' | 'mixer';
+
+/** Доменный RSVP текущего пользователя (зеркало ext/calendar.RsvpStatus). */
+export type RsvpStatusView = 'invited' | 'accepted' | 'declined';
+
+/**
+ * Каноничное значение ответа участника для порта rsvpEvent:
+ * CHECK event_participants.response ∈ invited | going | not_going (G2);
+ * от порт-метода принимаются только осознанные ответы going / not_going.
+ */
+export type RsvpDecision = 'going' | 'not_going';
+
+/** Участник события: строка event_participants + имя из profiles/users. */
+export interface CalendarParticipantView {
+  user_id: UUID;
+  display_name: string;
+  response: RsvpStatusView;
+}
+
+/** Событие дня: проекция events_calendar + участники + мой RSVP. */
+export interface CalendarEventView {
+  id: UUID;
+  calendar_id: string;
+  title: string;
+  kind: CalendarEventKindView;
+  starts_at: IsoDateTime;
+  ends_at: IsoDateTime | null;
+  all_day: boolean;
+  location: string | null;
+  description: string | null;
+  project_id: UUID | null;
+  /** events_calendar.cancelled_at != null. */
+  cancelled: boolean;
+  my_rsvp: RsvpStatusView;
+  participants: CalendarParticipantView[];
+}
+
+/** Одна ячейка сетки месяца (включая добивку краями соседних месяцев). */
+export interface CalendarDayView {
+  /** Локальная дата 'YYYY-MM-DD'. */
+  dateISO: string;
+  inMonth: boolean;
+  events: CalendarEventView[];
+}
+
+/** Месяц календаря для E30 (результат будущего RPC calendar_month). */
+export interface CalendarMonthView {
+  year: number;
+  /** 1–12 (человекочисленная нумерация; НЕ Date.getMonth()). */
+  month: number;
+  /** Полная сетка недель (Пн…Вс). */
+  days: CalendarDayView[];
+  /** Плоский список событий месяца по starts_at. */
+  dayEvents: CalendarEventView[];
+}
+
+/* ---------------- Комментарии ленты (E14) ---------------- */
+
+/**
+ * Комментарий к посту: comments +Join имени автора (profiles.display_name).
+ * Статус removed в проекцию не попадает — маппер отсекает его на границе
+ * (RLS политики comments, карточка 02a).
+ */
+export interface PostCommentView {
+  id: UUID;
+  post_id: UUID;
+  author_id: UUID;
+  author_name: string;
+  author_avatar_url: string | null;
+  /** Тред-ответ на другой комментарий (comments.parent_id). */
+  parent_id: UUID | null;
+  body: string;
+  created_at: IsoDateTime;
+}
+
+/* ---------------- Биржа листингов (проекты / контракты) ---------------- */
+
+/** Что выставлено на биржу: проект (projects) или контракт-займ (contracts). */
+/// DDL 0017 CK_listings_kind.
+export type ListingKindView = 'sell' | 'buy' | 'service';
+
+/**
+ * Доменный статус листинга — укрупнённая проекция статусов источников:
+ * projects.status (draft/moderating/rejected/collecting/…) и
+ * contracts.status + published_at → единая шкала витрины «Мои листинги».
+ */
+/// DDL 0017 CK_listings_status.
+export type ListingStatusView = 'draft' | 'published' | 'closed';
+
+/** Листинг в витрине «Мои листинги» (проекция projects | contracts). */
+export interface ListingView {
+  id: UUID;
+  kind: ListingKindView;
+  title: string;
+  description: string;
+  /** Цена/цель: projects.raise_amount либо contracts.amount (₽). */
+  price: number;
+  status: ListingStatusView;
+  author_id: UUID;
+  author_name: string;
+  offers_count: number;
+  created_at: IsoDateTime;
+}
+
+/** Черновик нового листинга для createListing (до прохождения модерации). */
+export interface ListingDraft {
+  title: string;
+  kind: ListingKindView;
+  description: string;
+  price: number;
+}
+
+/** Статус оффера: CHECK contract_offers.status (G2). */
+/// DDL 0017 CK_listing_offers_status.
+export type ListingOfferStatusView = 'pending' | 'accepted' | 'declined';
+
+/** Оффер на листинг: проекция contract_offers / project_participants(requested). */
+export interface ListingOfferView {
+  id: UUID;
+  listing_id: UUID;
+  bidder_id: UUID;
+  bidder_name: string;
+  /** offered amount: contract_offers.amount_offered / project_participants.amount (₽). */
+  amount: number;
+  message: string | null;
+  status: ListingOfferStatusView;
+  created_at: IsoDateTime;
+  decided_at: IsoDateTime | null;
+}
+
+/* ---------------- Десятки / Рейтинг (E50/E51) ---------------- */
+
+/** Период рейтинга: CHECK ratings.period (G2). */
+export type LeaderboardPeriod = 'week' | 'month' | 'season';
+
+/**
+ * Строка лидерборда: ratings (субъект ten|clan) либо ten_members.personal_points
+ * при запросе внутреннего рейтинга десятки (tenId задан → subject_type='user').
+ */
+export interface LeaderRowView {
+  /** ratings.position (1-based). */
+  position: number;
+  subject_type: 'ten' | 'clan' | 'user';
+  subject_id: UUID;
+  name: string;
+  /** tens.color / clans эмблема-цвет для аватара; для user — null. */
+  color: string | null;
+  total_points: number;
+  /** ratings.breakdown (kind → очки) / пустой объект для user-строк. */
+  breakdown: Record<string, number>;
+}
+
+/** Участник десятки: ten_members + Join профиля. */
+export interface TenMemberView {
+  user_id: UUID;
+  display_name: string;
+  role: 'member' | 'captain';
+  personal_points: number;
+  joined_at: IsoDateTime;
+}
+
+/** Карточка «моя десятка»: tens + состав участников + моя позиция. */
+export interface TenDetailView {
+  id: UUID;
+  name: string;
+  emblem_url: string | null;
+  color: string;
+  bio: string | null;
+  /** tens.season_points. */
+  season_points: number;
+  captain_user_id: UUID | null;
+  /** Рейтинговая позиция десятки сезона (ratings.subject_type='ten'), если есть. */
+  season_position: number | null;
+  members: TenMemberView[];
+  /** Мои personal_points в ten_members. */
+  my_personal_points: number;
+}
+
+/* ---------------- Подписки / Тарифы (E71/E72) ---------------- */
+
+/** Активный тариф пользователя: проекция subscription_plans через entitlements. */
+export interface SubscriptionPlanRefView {
+  code: PlanCode;
+  name: string;
+  price_month: number;
+  price_year: number | null;
+  feature_keys: FeatureKey[];
+}
+
+/** Активная платная опция (plan_options через entitlement kind='plan_option'). */
+export interface SubscriptionOptionView {
+  code: string;
+  name: string;
+  price_month: number;
+  feature_key: FeatureKey;
+}
+
+/** Витрина «Мои подписки»: базовый план + надстройки (entitlements active). */
+export interface MySubscriptionsView {
+  plan: SubscriptionPlanRefView | null;
+  options: SubscriptionOptionView[];
+  /** Окончание активного плана; null — бессрочно (start/demo). */
+  expires_at: IsoDateTime | null;
+  auto_renews: boolean;
+}
+
+/** Строка каталога тарифов: subscription_plans (active=true, публичная политика). */
+export interface TariffPlanView {
+  code: PlanCode;
+  name: string;
+  price_month: number;
+  price_year: number | null;
+  /** Человекочитаемые тезисы выгод (jsonb subscription_plans.features). */
+  features: string[];
+  feature_keys: FeatureKey[];
+  highlight: boolean;
+  sort_order: number;
+}
+
+/* ---------------- Знания / Сертификаты (E60/E64) ---------------- */
+
+/* ---------------- Публикация поста (лента, blog_posts insert) ---------- */
+
+/**
+ * Вход `DataPort.createPost`: черновик публикации. Поля повторяют колонки
+ * `blog_posts` (карточка 02a / schema.types.ts BlogPostsRow), которые клиент
+ * вправе задать сам: body/title/is_premium/media. `media_urls` — уже загруженные
+ * публичные URL бакета `media` (storage.uploadMedia вернул { path, url };
+ * в БД пишется path, в порт приходит url для мгновенного превью).
+ */
+export interface CreatePostInput {
+  body: string;
+  title?: string;
+  is_premium: boolean;
+  /** Уже загруженные публичные URL (бакет media); порядок = порядок в карусели. */
+  media_urls: string[];
+}
+
+/* ---------------- Статьи базы знаний (knowledge_articles) -------------- */
+
+/**
+ * Статья библиотеки знаний для порта (E90/E60): проекция Row-контракта
+ * `kb_articles` из ext/knowledge (provisional; канон канала 02a —
+ * knowledge_articles, перенос типов — задача D2). `body` — блок-массив
+ * (структура как knowledge_articles.body: [{kind:'h'|'p', text}]).
+ */
+export interface KnowledgeArticleView {
+  id: UUID;
+  title: string;
+  excerpt: string;
+  /** Блоки текста статьи; каждый блок — плоский объект (kind/text). */
+  body: readonly Record<string, unknown>[];
+  is_premium: boolean;
+  views: number;
+  /** Оценку времени чтения даёт источник; null-колонка спроецирована в 0. */
+  read_minutes: number;
+  tags: readonly string[];
+  /** Человекочитаемая метка категории (KB_CATEGORY_LABELS ext/knowledge). */
+  category: string;
+  created_at: IsoDateTime;
+}
+
+/** Мой сертификат: certificates + Join заголовка статьи knowledge_articles. */
+export interface CertificateView {
+  id: UUID;
+  /** certificates.number — реестровый номер. */
+  number: string;
+  title: string;
+  article_id: UUID;
+  article_title: string;
+  issued_at: IsoDateTime;
+  /** Скачивание за деньги (feature certificate_paid_download гейтит is_paid). */
+  is_paid: boolean;
+  price: number | null;
+  pdf_url: string | null;
+  status: 'issued' | 'revoked';
 }

@@ -109,7 +109,7 @@ INSERT INTO _assert_results SELECT 'A20_demo_investor_challenge_70pct',
   EXISTS (SELECT 1 FROM challenge_progress cp JOIN challenges ch ON ch.id=cp.challenge_id
     JOIN users u ON u.id=cp.user_id AND u.phone='+790000000001'
     WHERE cp.is_seed AND ch.status='active'
-      AND cp.points::numeric / nullif((ch.rules->>'target_points')::numeric,0) BETWEEN 0.6 AND 0.8),
+      AND cp.points::numeric / nullif((ch.rules->0->>'target_points')::numeric,0) BETWEEN 0.6 AND 0.8),
   'нет прогресса инвестора ~70%';
 
 -- A21 подписки демо-автора: хотя бы один draft-займ у автора (UC-08 вход в E48)

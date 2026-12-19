@@ -1,0 +1,38 @@
+name: Build Admin Web (сборка веб-админки)
+# Запуск: Actions -> "Build Admin Web" -> Run workflow.
+# Секреты те же, что у сборки APK: SUPABASE_URL, SUPABASE_ANON_KEY.
+# Артефакт: anomalija-admin-dist (статика apps/admin/dist — хостить где угодно).
+on:
+  workflow_dispatch:
+
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # версия pnpm берётся из packageManager в корневом package.json (pnpm@9.12.0)
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Проверка секретов
+        run: test -n "${{ secrets.SUPABASE_URL }}" -a -n "${{ secrets.SUPABASE_ANON_KEY }}" || { echo "::error::Supabase secrets не заданы"; exit 1; }
+
+      - name: Установка зависимостей
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Сборка админки (vite build)
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: pnpm --filter @anomaliya/admin exec vite build
+
+      - name: Загрузка артефакта
+        uses: actions/upload-artifact@v4
+        with:
+          name: anomalija-admin-dist
+          path: apps/admin/dist
+          if-no-files-found: error

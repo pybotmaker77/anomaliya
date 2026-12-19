@@ -8,7 +8,9 @@ import { AnText } from '@anomaliya/ui-kit';
 
 import { FeedScreen } from '../screens/E10_Feed';
 import { ChatsListScreen } from '../screens/E20_Chats';
-import { CalendarScreen, SubscriptionsScreen, MyBusinessScreen } from '../screens/TabStubs';
+import { CalendarScreen } from '../screens/E30_Calendar';
+import { E40_Subscriptions } from '../screens/E40_Subscriptions';
+import { MyBusinessScreen } from '../screens/E60_MyBusiness';
 import { ProfileTabScreen } from '../screens/E70_Profile';
 import type { TabParamList } from './screens';
 
@@ -43,7 +45,7 @@ export function MainTabs(): React.JSX.Element {
         <Tabs.Screen name="Feed" component={FeedScreen} options={{ title: 'Лента', tabBarIcon: ({ color }) => <AnText variant="bodySm" style={{ color }}>✦</AnText> }} />
         <Tabs.Screen name="Chats" component={ChatsListScreen} options={{ title: 'Мессенджер', tabBarIcon: () => <AnText variant="bodySm">💬</AnText> }} />
         <Tabs.Screen name="Calendar" component={CalendarScreen} options={{ title: 'Календарь', tabBarIcon: () => <AnText variant="bodySm">▦</AnText> }} />
-        <Tabs.Screen name="Subscriptions" component={SubscriptionsScreen} options={{ title: 'Подписки', tabBarIcon: () => <AnText variant="bodySm">◈</AnText> }} />
+        <Tabs.Screen name="Subscriptions" component={E40_Subscriptions} options={{ title: 'Подписки', tabBarIcon: () => <AnText variant="bodySm">◈</AnText> }} />
         <Tabs.Screen name="MyBusiness" component={MyBusinessScreen} options={{ title: 'Мой бизнес', tabBarIcon: () => <AnText variant="bodySm">◆</AnText> }} />
         <Tabs.Screen name="Profile" component={ProfileTabScreen} options={{ title: 'Профиль', tabBarIcon: () => <AnText variant="bodySm">☰</AnText> }} />
       </Tabs.Navigator>

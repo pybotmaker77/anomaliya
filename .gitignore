@@ -1,0 +1,45 @@
+# Зависимости
+node_modules/
+.pnp
+.pnp.*
+
+# Экспортированные сборки / артефакты
+apps/mobile/android/
+apps/mobile/ios/
+apps/admin/dist/
+dist/
+build/
+*.apk
+*.aab
+
+# Локальные секреты (НИКОГДА не коммитить)
+.env
+.env.local
+.env.*.local
+*.keystore
+!debug.keystore
+
+# Metro / Expo
+.expo/
+.expo-shared/
+*.tsbuildinfo
+
+# Кэш инструментов
+.eslintcache
+.cache/
+coverage/
+__pycache__/
+*.pyc
+
+# ОС / редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

@@ -15,6 +15,16 @@ export * from './typography';
 
 /** Плоская карта цветов для Tamagui-theme (см. packages/ui-kit/src/tamagui.config.ts). */
 export const colors = {
+  // --- R1-additive: алиасы для экранов волн Ф1 (значения из существующей палитры) ---
+  accent: violet.base,
+  accentSoft: gold.fill12,
+  border: stroke.strong,
+  onAccent: bg.paper,
+  successSoft: semantic.success.surface,
+  surfaceMuted: bg.raised2,
+  scrim: bg.scrim,
+  surface: bg.raised,
+  text: text.primary,
   bgBase: bg.base,
   bgRaised: bg.raised,
   bgRaised2: bg.raised2,

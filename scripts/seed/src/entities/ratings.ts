@@ -46,7 +46,7 @@ export function genChallenges(c: Ctx): void {
     const starts = asOf + off * D; const ends = starts + dur * D; const cid = uid(`challenge:${i}`);
     meta.push({ cid, st, target });
     chrows.push({ title, description: `${title}. Побеждает десятка, набравшая первой цель по результативным событиям.`,
-      rules: sql.j({ target_points: target }), starts_at: isoT(starts), ends_at: isoT(ends),
+      rules: sql.j([{ target_points: target }]), starts_at: isoT(starts), ends_at: isoT(ends),
       scoring: sql.j({ deal: 80, course: 40, post: 5, meeting: 20 }),
       prize: `Призовой фонд витрины ${rng.i(10, 30) * 10} 000 ₽ (имитация, не выплата)`, status: st, scope: 'ten', _c: starts });
   });
