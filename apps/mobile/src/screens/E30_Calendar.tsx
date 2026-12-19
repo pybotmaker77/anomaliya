@@ -210,11 +210,14 @@ function MonthGrid(props: {
   }
   return (
     <View style={styles.grid}>
-      {WEEKDAYS.map((wd) => (
-        <AnText key={wd} variant="caption" color="muted" style={styles.weekday}>
-          {wd}
-        </AnText>
-      ))}
+      {/* Ряд названий дней: обязателен явный row — иначе RN складывает их в колонку. */}
+      <View style={styles.weekdayRow}>
+        {WEEKDAYS.map((wd) => (
+          <AnText key={wd} variant="caption" color="muted" style={styles.weekday}>
+            {wd}
+          </AnText>
+        ))}
+      </View>
       {weeks.map((week, wi) => (
         <View key={`w${String(wi)}`} style={styles.weekRow}>
           {week.map((day) => (
@@ -537,7 +540,12 @@ const styles = StyleSheet.create({
   grid: {
     gap: spacing.sp1,
   },
+  weekdayRow: {
+    flexDirection: 'row',
+    gap: spacing.sp1 / 2,
+  },
   weekday: {
+    flex: 1,
     textAlign: 'center',
     marginBottom: spacing.sp1,
   },
